@@ -75,14 +75,14 @@ app.get("/api/messages", async (req, res) => {
 });
 
 // -------------------- SERVER + SOCKET --------------------
-const server = http.createServer(app);
-
-const io = new Server(server, {
+server.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
+});const io = new Server(server, {
   cors: {
-    origin: "*"
+    origin: "*",
+    methods: ["GET", "POST"]
   }
 });
-
 // online users
 let onlineUsers = {};
 
